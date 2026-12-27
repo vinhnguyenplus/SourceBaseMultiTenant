@@ -148,7 +148,7 @@ export default defineComponent({
         }
         //  $message.success($ts("登录成功,正在跳转!"));
         store.commit("setUserInfo", result.data);
-        router.push({ path: "/" });
+          router.push({ path: import.meta.env.VITE_TENANCY === 'true' ? '/tenant' : '/' });
       });
     };
     const loginPress = (e) => {

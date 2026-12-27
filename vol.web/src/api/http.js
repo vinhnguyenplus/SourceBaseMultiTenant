@@ -17,6 +17,7 @@ if (process.env.NODE_ENV == 'development') {
   //部署的后台接口地址
   axios.defaults.baseURL = 'http://api.volcore.xyz/'
 }
+if (import.meta.env.VITE_TENANCY === 'true') axios.defaults.baseURL = window.location.origin
 if (!axios.defaults.baseURL.endsWith('/')) {
   axios.defaults.baseURL += '/'
 }

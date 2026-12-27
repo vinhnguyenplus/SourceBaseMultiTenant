@@ -86,3 +86,14 @@ sqlsugar: [https://www.donet5.com/](https://www.donet5.com/)
  - 框架更新日志：http://v2.volcore.xyz/document/log
  
 "# SourceBaseMultiTenant" 
+
+## Multi-tenant · bản thử SQL Server
+
+Backend vol.api và vol.web hỗ trợ chế độ thử nghiệm mỗi tenant một database và một tiến trình. Bản mặc định vẫn chạy legacy. Không bật trực tiếp trên VP_App.
+
+- [Trạng thái và giới hạn](docs/multi-tenant/IMPLEMENTATION_STATUS.md)
+- [Hướng dẫn migration và seed](docs/multi-tenant/MIGRATION_GUIDE.md)
+- [Cấu hình chạy thử](docs/multi-tenant/USER_GUIDE.md)
+- [Kết quả kiểm thử](docs/multi-tenant/TEST_RESULTS.md)
+
+Từ root, chạy `dotnet build vol.api/VOL.WebApi -c Release` rồi `node tests/tenant/integration.mjs` trên SQL Express development. Test tạo ba database riêng và giữ lại để đối chiếu. Chưa được triển khai production.

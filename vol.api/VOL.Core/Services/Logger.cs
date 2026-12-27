@@ -127,6 +127,8 @@ namespace VOL.Core.Services
             try
             {
                 HttpContext context = Utilities.HttpContext.Current;
+                // TenantGate writes a structured audit entry without request or response bodies.
+                if (context?.Items.ContainsKey(typeof(Tenancy.TenantContext)) == true) return;
                 if (context.Request.Method == "OPTIONS") return;
                 ActionObserver cctionObserver = (context.RequestServices.GetService(typeof(ActionObserver)) as ActionObserver);
                 if (context == null)

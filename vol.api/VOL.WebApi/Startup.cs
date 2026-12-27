@@ -193,6 +193,8 @@ namespace VOL.WebApi
         public void ConfigureContainer(ContainerBuilder builder)
         {
             Services.AddModule(builder, Configuration);
+            if (TenantGate.Enabled(Configuration)) return;
+            TenantGate.VerifyLegacyDatabase(Configuration);
             //初始化流程表，表里面必须有AuditStatus字段
             WorkFlowContainer.Instance
                .Use<MES_ProductionReporting>(
@@ -207,6 +209,17 @@ namespace VOL.WebApi
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            if (TenantGate.Enabled(Configuration))
+            {
+                app.UseStaticHttpContext();
+                app.UseRouting();
+                app.UseCors();
+                app.UseAuthentication();
+                app.UseMiddleware<TenantGate>();
+                app.UseAuthorization();
+                app.UseEndpoints(endpoints => endpoints.MapControllers());
+                return;
+            }
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();

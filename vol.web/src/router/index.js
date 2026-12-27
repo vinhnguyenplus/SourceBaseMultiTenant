@@ -3,6 +3,7 @@ import viewgird from './viewGird'
 import store from '../store/index'
 import redirect from './redirect'
 const routes = [
+  { path: '/tenant', name: 'Tenant', component: () => import('@/views/Tenant.vue') },
   {
     path: '/',
     name: 'Index',
